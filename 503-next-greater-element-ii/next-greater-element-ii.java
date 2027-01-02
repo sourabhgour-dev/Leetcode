@@ -3,19 +3,21 @@ class Solution {
         int n = nums.length;
         int[] ans = new int[n];
         Stack<Integer> s = new Stack<>();
-        for (int i = 2 * n - 1; i >= 0; i--) {
-            int idx = i % n;
-            while (!s.isEmpty() && s.peek() <= nums[idx]) {
+        for(int i=n-1; i>=0; i--){
+            s.push(nums[i]);
+        }
+        for (int i=n-1; i>=0; i--){
+            while (!s.isEmpty() && s.peek() <= nums[i]) {
                 s.pop();
             }
             if (i < n) {
                 if (s.isEmpty()) {
-                    ans[idx] = -1;
+                    ans[i] = -1;
                 } else {
-                    ans[idx] = s.peek();
+                    ans[i] = s.peek();
                 }
             }
-            s.push(nums[idx]);
+            s.push(nums[i]);
         }
         return ans;
     }
